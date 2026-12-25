@@ -7,21 +7,21 @@
 **Неофициальный торрент-клиент с открытым кодом для хоумбрю-сцены PS5.**
 [Transmission](https://transmissionbt.com) 4.1.4 в одном файле-пейлоаде. Качайте торренты прямо на консоль.
 
-[![Релиз](https://img.shields.io/github/v/release/freefelt/transmission_ps5?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/freefelt/Transmission-PS5/releases/latest)
+[![Релиз](https://img.shields.io/github/v/release/gorodtsovandrey-arch/Transmission-PS5?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/gorodtsovandrey-arch/Transmission-PS5/releases/latest)
 [![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0--or--later-green)](LICENSE)
-[![Прошивка PS5](https://img.shields.io/badge/%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B0%20PS5-11.20%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%B0%20%C2%B7%2010.01%2C%2011.60%2C%2013.60%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D0%BB%D0%B8-brightgreen)](#-полезно-знать)
+[![Прошивка PS5](https://img.shields.io/badge/%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B0%20PS5-14.42%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%B0%20%C2%B7%20SDK%2010.01%E2%80%9314.42-brightgreen)](#-полезно-знать)
 [![Transmission](https://img.shields.io/badge/Transmission-4.1.4-d33e2c)](https://transmissionbt.com)
 [![Интерфейс](https://img.shields.io/badge/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81-English%20%7C%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-blue)](#-языки)
-[![Скачиваний](https://img.shields.io/github/downloads/freefelt/transmission_ps5/total?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9)](https://github.com/freefelt/Transmission-PS5/releases)
-[![Звёзды](https://img.shields.io/github/stars/freefelt/transmission_ps5?style=flat&label=%D0%B7%D0%B2%D1%91%D0%B7%D0%B4%D1%8B)](https://github.com/freefelt/Transmission-PS5/stargazers)
+[![Скачиваний](https://img.shields.io/github/downloads/gorodtsovandrey-arch/Transmission-PS5/total?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9)](https://github.com/gorodtsovandrey-arch/Transmission-PS5/releases)
+[![Звёзды](https://img.shields.io/github/stars/gorodtsovandrey-arch/Transmission-PS5?style=flat&label=%D0%B7%D0%B2%D1%91%D0%B7%D0%B4%D1%8B)](https://github.com/gorodtsovandrey-arch/Transmission-PS5/stargazers)
 [![PR приветствуются](https://img.shields.io/badge/PR-%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%82%D1%81%D1%8F-brightgreen)](#-как-помочь-проекту)
 
 </div>
 
 > [!IMPORTANT]
-> Проект в разработке, так что возможны шероховатости. Он делается и проверяется на прошивке **11.20**. Пользователи сообщили, что он работает на
-> **10.01**, **11.60** и **13.60**; на других прошивках пока не проверялся. Ваша консоль **уже должна** уметь запускать пейлоады (ELF-загрузчик, слушающий порт 9021). Этот проект ничего не
-> взламывает и в этом не помогает.
+> **Форк с поддержкой PS5 14.00–14.42.** Основан на [`freefelt/Transmission-PS5`](https://github.com/freefelt/Transmission-PS5), пересобран с
+> `ps5-payload-dev/sdk` `v0.50` + коммитом [`dfcd88c`](https://github.com/ps5-payload-dev/sdk/commit/dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0)
+> (обновления `crt/` для свежих прошивок) и исправлением сборки на macOS. Проверено на живой PS5 с прошивкой **14.42**; оригинальный релиз проверялся на **11.20** и работал на **10.01**, **11.60** и **13.60**. Ваша консоль **уже должна** уметь запускать пейлоады (ELF-загрузчик, слушающий порт 9021). Этот проект ничего не взламывает и в этом не помогает.
 
 > [!NOTE]
 > **Неофициальный проект.** Он не создан, не одобрен и не поддерживается ни проектом Transmission, ни Sony. «Transmission» это название
@@ -60,10 +60,10 @@
 
 ### Шаг 1. Скачайте файл
 
-👉 **[Открыть последний релиз](https://github.com/freefelt/Transmission-PS5/releases/latest)**
+👉 **[Открыть последний релиз](https://github.com/gorodtsovandrey-arch/Transmission-PS5/releases/latest)**
 
 На открывшейся странице прокрутите вниз до блока **Assets** и нажмите на файл **`Transmission-<версия>.elf`**: он скачается на ваш компьютер.
-Версия всегда есть в имени файла, так что сразу видно, какая она. Старые версии лежат на [странице всех релизов](https://github.com/freefelt/Transmission-PS5/releases).
+Версия всегда есть в имени файла, так что сразу видно, какая она. Старые версии лежат на [странице всех релизов](https://github.com/gorodtsovandrey-arch/Transmission-PS5/releases).
 
 ### Шаг 2. Узнайте адрес вашей PS5
 
@@ -71,8 +71,15 @@
 
 ### Шаг 3. Отправьте файл на консоль
 
-Отправьте файл в **ELF-загрузчик** консоли, порт **9021**. Используйте программу для отправки пейлоадов, к которой вы привыкли, или эту
-команду на macOS и Linux (подставьте свой IP-адрес):
+Отправьте файл в **ELF-загрузчик** консоли, порт **9021**. Используйте программу для отправки пейлоадов (или положите файл в `pldmgr` / `elnino_autoloader` для автозапуска), либо отправьте из терминала (подставьте IP вашей PS5):
+
+- **macOS:**
+
+```sh
+nc -w 3 192.168.1.42 9021 < Transmission-<версия>.elf
+```
+
+- **Linux:**
 
 ```sh
 nc -q0 192.168.1.42 9021 < Transmission-<версия>.elf
@@ -116,7 +123,7 @@ nc -q0 192.168.1.42 9021 < Transmission-<версия>.elf
 - **Диски exFAT и FAT32** работают, но только с **фиксом для USB дисков** (для них он включён по умолчанию). Без него большой торрент может заморозить всю консоль. Рядом с такими дисками выбор папки показывает красное «не рекомендуется».
 - **Не вынимайте USB-диск**, пока идут торренты. Используйте кнопку извлечения (**Размонтировать диск**) рядом с папкой на странице настроек (для расширенного хранилища она может не сработать: тогда используйте «Безопасно удалить из PS5» в настройках консоли).
 - **Пароля нет.** Страница настроек и веб-интерфейс открыты всем в вашей домашней сети, дома это нормально. Не пробрасывайте их порты в интернет.
-- **Проверено на прошивке 11.20.** Пользователи сообщили, что он работает на 10.01, 11.60 и 13.60. Если вы пробуете другую, расскажите, как получилось (создайте issue).
+- **Проверено на прошивке 14.42** в этом форке (SDK `v0.50` + коммит `dfcd88c`). Оригинал проверялся на 11.20 и по отзывам работал на 10.01, 11.60 и 13.60. Если вы пробуете на другой прошивке, расскажите, как получилось (создайте issue).
 
 ## 🛟 Что-то не работает?
 
@@ -128,7 +135,7 @@ nc -q0 192.168.1.42 9021 < Transmission-<версия>.elf
 | Transmission не работает после сна | Transmission останавливается перед сном консоли и запускается через несколько секунд после пробуждения (торренты возобновляются). Если этого не случилось, подготовьте отчёт (см. ниже) и, как обходной путь, отправьте файл ещё раз (шаг 3). |
 | Консоль зависает с USB-диском | Убедитесь, что для этого торрента был включён **фикс для USB дисков**, или используйте M.2 SSD. |
 
-Всё ещё не получается? Создайте [issue](https://github.com/freefelt/Transmission-PS5/issues) и приложите отчёт: на странице настроек откройте **Диагностика** и нажмите **Подготовить отчёт** (на компьютере он скачивается файлом, в браузере PS5 сохраняется как `/data/Transmission/report.txt`). Просмотрите его перед отправкой: там есть пути и названия ваших торрентов. Если страница не открывается, отправьте файл `/data/Transmission/logs/shim.log`.
+Всё ещё не получается? Создайте [issue](https://github.com/gorodtsovandrey-arch/Transmission-PS5/issues) и приложите отчёт: на странице настроек откройте **Диагностика** и нажмите **Подготовить отчёт** (на компьютере он скачивается файлом, в браузере PS5 сохраняется как `/data/Transmission/report.txt`). Просмотрите его перед отправкой: там есть пути и названия ваших торрентов. Если страница не открывается, отправьте файл `/data/Transmission/logs/shim.log`.
 
 ## 🌍 Языки
 
@@ -149,12 +156,12 @@ nc -q0 192.168.1.42 9021 < Transmission-<версия>.elf
 
 | Система | Что нужно |
 |---|---|
-| **macOS** (не проверялось) | [Homebrew](https://brew.sh) (скрипт ставит через него `llvm@18`, `cmake` и `perl`; `./build.sh --no-brew` это пропускает), `curl`, `tar`, `make`, `patch` (всё есть в системе) |
+| **macOS** (проверено на Apple Silicon) | [Homebrew](https://brew.sh) (скрипт ставит через него `llvm@18`, `cmake` и `perl`; `./build.sh --no-brew` это пропускает), `curl`, `tar`, `make`, `patch` (всё есть в системе) |
 | **Linux** (проверено на Ubuntu 24.04) | `clang-18 lld-18 llvm-18-dev cmake make patch perl curl xz-utils unzip` и `build-essential` |
 | **Windows** | используйте [WSL2](https://learn.microsoft.com/windows/wsl/install) с Ubuntu и следуйте строке про Linux; сборка прямо в Windows не поддерживается |
 
-Проверено на Ubuntu 24.04 (x86_64). На macOS по идее тоже должно работать (скрипты под неё написаны), но это не проверялось и автоматически не проверяется.
-Не закреплены по версии только инструменты на вашей машине (clang 18, cmake): их младшие версии могут отличаться от тех, что у автора.
+Проверено на Ubuntu 24.04 (x86_64) и macOS Apple Silicon (`arm64` хост, кросс-компиляция `x86_64-sie-ps5` через Homebrew `llvm@18`).
+`scripts/deps.sh` сам скачивает `ps5-payload-sdk` `v0.50`, собирает `crt/` из зафиксированного коммита [`dfcd88c`](https://github.com/ps5-payload-dev/sdk/commit/dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0) (поддержка 14.00–14.42) и проверяет все файлы по SHA-256.
 
 Всё, что пейлоад хранит, лежит в `/data/Transmission/` (`config.cfg`, `logs/`, состояние Transmission).
 
@@ -220,7 +227,7 @@ Issues и pull request'ы приветствуются. Делайте изме�
 
 ## 📜 Лицензия и благодарности
 
-Проект распространяется под лицензией **GPL-3.0-or-later**, как и Transmission, на котором он построен. Transmission, PS5 payload SDK
+Этот форк основан на [freefelt/Transmission-PS5](https://github.com/freefelt/Transmission-PS5) и распространяется под лицензией **GPL-3.0-or-later**, как и Transmission, на котором он построен. Transmission, PS5 payload SDK
 ([ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk)), наборы значков (Lucide, MingCute, Fluent) и другие
 компоненты сохраняют свои лицензии; они перечислены в [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), на странице настроек
 («Благодарности и лицензии») и в `patches/web-client/icons/README.md`. Оригинальный значок Transmission создан Zabriskije.

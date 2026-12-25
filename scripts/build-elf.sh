@@ -334,7 +334,17 @@ say "Building transmission_i.elf (icon install helper)"
 for lib in libSceIpmi libSceAppInstUtil; do
     grep -aq "$lib" "$PARTS/transmission_i.elf" || die "transmission_i.elf has no dependency on $lib (without it the ELF hangs on load)"
 done
-[ "$(readelf -d "$PARTS/transmission_i.elf" | grep NEEDED | grep -n -E 'libSceIpmi|libSceAppInstUtil' | sed -n '1p' | grep -c libSceIpmi)" = "1" ] || die "in transmission_i.elf libSceIpmi does not come before libSceAppInstUtil"
+if have readelf; then
+    READELF_BIN="$(command -v readelf)"
+elif have llvm-readelf-18; then
+    READELF_BIN="$(command -v llvm-readelf-18)"
+elif have llvm-readelf; then
+    READELF_BIN="$(command -v llvm-readelf)"
+else
+    READELF_BIN="${LLVM_PREFIX:-}/bin/llvm-readelf"
+fi
+[ -x "$READELF_BIN" ] || die "readelf or llvm-readelf is required"
+[ "$("$READELF_BIN" -d "$PARTS/transmission_i.elf" | grep NEEDED | grep -n -E 'libSceIpmi|libSceAppInstUtil' | sed -n '1p' | grep -c libSceIpmi)" = "1" ] || die "in transmission_i.elf libSceIpmi does not come before libSceAppInstUtil"
 
 
 # Transmission.elf: the manager (settings page, notifications, daemon supervision) with the daemon inside.

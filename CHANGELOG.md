@@ -5,6 +5,20 @@ the heading of every version is `## [<version>]` (no date: the date of a release
 becomes the notes of the GitHub release (see `docs/releasing.md`). A release only needs `VERSION` to be raised and the section to be written.
 Every bullet is ONE line (no wrapped lines). `VERSION` is raised only after the current version has been tagged: until then new changes go into the section of that version.
 
+## [0.4.1]
+
+### Changes
+- Built with [ps5-payload-dev/sdk](https://github.com/ps5-payload-dev/sdk) v0.50 plus `crt/` updates from commit `dfcd88c` (`crt1.o` rebuilt cleanly in `scripts/deps.sh`), adding support for PS5 firmware **14.00–14.42**.
+- Fixed macOS (`scripts/build-elf.sh`) ELF header verification when GNU `readelf` is absent by falling back cleanly to `llvm-readelf-18` / `llvm-readelf`.
+- Pointed the Settings page repository link and built-in release updater (`src/manager/updater.cc`) to `gorodtsovandrey-arch/Transmission-PS5` so 14.xx updates stay within this fork, and updated documentation for PS5 14.42 and macOS payload sending (`nc -w 3`).
+
+### Notes
+- Hardware-verified on PS5 firmware **14.42** (payload loads cleanly via `elfldr` port `9021`, web UI on `9091` and settings page on `9092` active). Builds cleanly on both macOS (Apple Silicon, Homebrew `llvm@18`) and Ubuntu 24.04.
+- Forked from [freefelt/Transmission-PS5](https://github.com/freefelt/Transmission-PS5) `0.4`.
+
+### Install
+[How to install](https://github.com/gorodtsovandrey-arch/Transmission-PS5#-install)
+
 ## [0.4]
 
 ### Changes

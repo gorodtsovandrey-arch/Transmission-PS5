@@ -39,10 +39,10 @@ namespace
 
 // ---------------------------------------------------------------- configuration
 
-constexpr char const* DefaultApi = "https://api.github.com/repos/freefelt/Transmission-PS5/releases/latest";
-constexpr char const* DefaultReleases = "https://github.com/freefelt/Transmission-PS5/releases/download";
-constexpr char const* DefaultTag = "https://github.com/freefelt/Transmission-PS5/releases/tag/";
-constexpr char const* DefaultSource = "https://github.com/freefelt/Transmission-PS5/releases";
+constexpr char const* DefaultApi = "https://api.github.com/repos/gorodtsovandrey-arch/Transmission-PS5/releases/latest";
+constexpr char const* DefaultReleases = "https://github.com/gorodtsovandrey-arch/Transmission-PS5/releases/download";
+constexpr char const* DefaultTag = "https://github.com/gorodtsovandrey-arch/Transmission-PS5/releases/tag/";
+constexpr char const* DefaultSource = "https://github.com/gorodtsovandrey-arch/Transmission-PS5/releases";
 constexpr char const* DefaultHistory = "http://127.0.0.1:8084/history_list";
 constexpr char const* DefaultElfldr = "127.0.0.1:9021";
 constexpr char const* PayloadsDir = "/data/pldmgr/payloads";
