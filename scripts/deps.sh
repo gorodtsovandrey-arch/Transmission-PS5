@@ -15,9 +15,13 @@ SRC="$DEPS/src"
 LOGS="$DEPS/logs"
 SDK_DIR="$DEPS/ps5-payload-sdk"
 
-SDK_VERSION="v0.45" # v0.42 is the first with firmware 13.60 (the startup code of the SDK knows the firmware versions); v0.41 stops at 13.40/13.42
-SDK_URL="https://github.com/ps5-payload-dev/sdk/releases/download/${SDK_VERSION}/ps5-payload-sdk.zip"
-SDK_SHA256="5fac64093d0e3e69f2584ce7935f24f703f622d9681f1495c85b9f00d1291a2c"
+SDK_BASE_VERSION="v0.50"
+SDK_CRT_COMMIT="dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0" # Added 14.23/14.40/14.42 support in crt/
+SDK_VERSION="${SDK_BASE_VERSION}+dfcd88c"
+SDK_URL="https://github.com/ps5-payload-dev/sdk/releases/download/${SDK_BASE_VERSION}/ps5-payload-sdk.zip"
+SDK_SHA256="2993a69e52fea04a32bf1753318fc60b3f918ab635bdf946870e7d1849557bb2"
+SDK_SRC_URL="https://github.com/ps5-payload-dev/sdk/archive/${SDK_CRT_COMMIT}.tar.gz"
+SDK_SRC_SHA256="f7c0c8f221c4634355576b4e12d83bda072df0f0614e77147828bc43c6cb1955"
 
 ZLIB_URL="https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz"
 ZLIB_SHA256="9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
@@ -85,14 +89,19 @@ printf 'LLVM: %s (%s)\n' "$LLVM_CONFIG" "$("$LLVM_CONFIG" --version)"
 # the stamp records which version is installed: a folder .deps from an older version must not keep the old SDK (the libraries below live inside it and are built again)
 if [ ! -f "$SDK_DIR/toolchain/prospero.sh" ] || [ "$(cat "$SDK_DIR/.ps5tm-sdk-version" 2>/dev/null)" != "$SDK_VERSION" ]; then
     say "ps5-payload-sdk $SDK_VERSION"
-    fetch "$SDK_URL" "$DL/ps5-payload-sdk-$SDK_VERSION.zip" "$SDK_SHA256"
-    rm -rf "$DEPS/.sdk-extract"; mkdir -p "$DEPS/.sdk-extract"
-    unzip -q "$DL/ps5-payload-sdk-$SDK_VERSION.zip" -d "$DEPS/.sdk-extract"
+    fetch "$SDK_URL" "$DL/ps5-payload-sdk-${SDK_BASE_VERSION}.zip" "$SDK_SHA256"
+    fetch "$SDK_SRC_URL" "$DL/ps5-payload-sdk-src-${SDK_CRT_COMMIT}.tar.gz" "$SDK_SRC_SHA256"
+    rm -rf "$DEPS/.sdk-extract"; mkdir -p "$DEPS/.sdk-extract/src"
+    unzip -q "$DL/ps5-payload-sdk-${SDK_BASE_VERSION}.zip" -d "$DEPS/.sdk-extract"
     [ -f "$DEPS/.sdk-extract/ps5-payload-sdk/toolchain/prospero.sh" ] || die "the SDK archive has no toolchain"
+    tar -xzf "$DL/ps5-payload-sdk-src-${SDK_CRT_COMMIT}.tar.gz" -C "$DEPS/.sdk-extract/src"
+    make -C "$DEPS/.sdk-extract/src/sdk-${SDK_CRT_COMMIT}/crt" \
+        LLVM_CONFIG="$LLVM_CONFIG" DESTDIR="$DEPS/.sdk-extract/ps5-payload-sdk" \
+        clean all install >"$LOGS/sdk-crt.log" 2>&1 || { tail -30 "$LOGS/sdk-crt.log"; die "SDK crt build failed (log: $LOGS/sdk-crt.log)"; }
     rm -rf "$SDK_DIR"
     mv "$DEPS/.sdk-extract/ps5-payload-sdk" "$SDK_DIR"
     printf '%s\n' "$SDK_VERSION" >"$SDK_DIR/.ps5tm-sdk-version"
-    rmdir "$DEPS/.sdk-extract"
+    rm -rf "$DEPS/.sdk-extract"
 else
     say "SDK already installed: $SDK_DIR"
 fi

@@ -9,7 +9,7 @@
 
 [![Release](https://img.shields.io/github/v/release/freefelt/transmission_ps5?label=release)](https://github.com/freefelt/Transmission-PS5/releases/latest)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
-[![PS5 firmware](https://img.shields.io/badge/PS5%20firmware-11.20%20tested%20%C2%B7%2010.01%2C%2011.60%2C%2013.60%20reported-brightgreen)](#-good-to-know)
+[![PS5 firmware](https://img.shields.io/badge/PS5%20firmware-11.20%2C%2014.42%20tested%20%C2%B7%2010.01%2C%2011.60%2C%2013.60%20reported-brightgreen)](#-good-to-know)
 [![Transmission](https://img.shields.io/badge/Transmission-4.1.4-d33e2c)](https://transmissionbt.com)
 [![UI](https://img.shields.io/badge/UI-English%20%7C%20Русский-blue)](#-languages)
 [![Downloads](https://img.shields.io/github/downloads/freefelt/transmission_ps5/total)](https://github.com/freefelt/Transmission-PS5/releases)
@@ -19,7 +19,7 @@
 </div>
 
 > [!IMPORTANT]
-> This project is under development, so expect rough edges. It is developed and tested on firmware **11.20**. Users report that it works
+> This project is under development, so expect rough edges. It is tested on firmware **11.20** and **14.42** (SDK supports up to **14.42**). Users report that it works
 > on **10.01**, **11.60** and **13.60**; other firmware versions are not verified yet. Your console must **already** be able to run payloads (an ELF loader that listens on port 9021). This
 > project does not jailbreak anything and does not help with it.
 
@@ -71,8 +71,16 @@ On the PS5 open **Settings → Network → Connection Status → View Connection
 
 ### Step 3. Send the file to the console
 
-Send the file to the **ELF loader** of your console, port **9021**. Use the payload sender you already use, or this command on macOS and
-Linux (put your IP address in it):
+Send the file to the **ELF loader** of your console, port **9021**. Use the payload sender you already use, or one of these commands
+(put your IP address in it):
+
+- **macOS:**
+
+```sh
+nc -w 3 192.168.1.42 9021 < Transmission-<version>.elf
+```
+
+- **Linux:**
 
 ```sh
 nc -q0 192.168.1.42 9021 < Transmission-<version>.elf
@@ -116,7 +124,7 @@ Without a folder Transmission **refuses** to add torrents. This is on purpose: i
 - **exFAT and FAT32 disks** work, but only with the **USB disk fix** (it is on by default for them). Without it a big torrent can freeze the whole console. The picker shows a red "not recommended" next to such disks.
 - **Do not pull a USB disk out** while torrents are running. Use the eject button (**Unmount the drive**) next to the folder on the settings page (for the console's extended storage it may refuse: then use "Safely remove from PS5" in the console settings).
 - **No password.** The settings page and the web interface are open to everyone in your home network, which is fine at home. Do not forward their ports to the internet.
-- **Tested on firmware 11.20.** Users report that it works on 10.01, 11.60 and 13.60. If you try another one, please tell us how it went (open an issue).
+- **Tested on firmwares 11.20 and 14.42** (SDK `v0.50` + `dfcd88c` covers up to 14.42). Users report that it works on 10.01, 11.60 and 13.60. If you try another one, please tell us how it went (open an issue).
 
 ## 🛟 Something does not work?
 
@@ -149,11 +157,12 @@ minutes to half an hour depending on the machine, later ones are much faster.
 
 | System | Needs |
 |---|---|
-| **macOS** (not verified) | [Homebrew](https://brew.sh) (the script installs `llvm@18`, `cmake` and `perl` with it; `./build.sh --no-brew` skips that), `curl`, `tar`, `make`, `patch` (all part of the system) |
+| **macOS** (verified on Apple Silicon) | [Homebrew](https://brew.sh) (the script installs `llvm@18`, `cmake` and `perl` with it; `./build.sh --no-brew` skips that), `curl`, `tar`, `make`, `patch` (all part of the system) |
 | **Linux** (Ubuntu 24.04 is what it is checked on) | `clang-18 lld-18 llvm-18-dev cmake make patch perl curl xz-utils unzip` and `build-essential` |
 | **Windows** | use [WSL2](https://learn.microsoft.com/windows/wsl/install) with Ubuntu and follow the Linux line; building natively is not supported |
 
-Verified on Ubuntu 24.04 (x86_64). On macOS it should work too (the scripts are written for it), but it has not been verified and is not checked automatically.
+Verified on Ubuntu 24.04 (x86_64) and macOS Apple Silicon (Homebrew `llvm@18`; not checked automatically in CI).
+`scripts/deps.sh` fetches `ps5-payload-sdk` `v0.50` and rebuilds `crt/` from pinned commit [`dfcd88c`](https://github.com/ps5-payload-dev/sdk/commit/dfcd88c5b30c6afd60a8ee771e46fef23e6a6aa0) (for 14.00–14.42 support), all verified by SHA-256.
 The tools that are not pinned are only the ones on your machine (clang 18, cmake): their minor versions can differ from the ones used by the author.
 
 Everything the payload stores is in `/data/Transmission/` (`config.cfg`, `logs/`, the state of Transmission).
